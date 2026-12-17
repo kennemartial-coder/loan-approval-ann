@@ -7,10 +7,10 @@ df=pd.read_csv(csv,na_values=['',' ','NA','N/A','None','null','?']).replace(r'^\
 st.sidebar.title('◈ PrêtClair');page=st.sidebar.radio('Navigation',['Accueil / contexte','Exploration','Prétraitement','Modélisation & résultats','Prédiction interactive','À propos'])
 if df is None:st.warning('CSV absent : placer Loan+Approval+Prediction.csv à côté de app.py.')
 if page=='Accueil / contexte':
- st.markdown('<div class="hero"><h1>Lire les dossiers, éclairer les données.</h1><p>Exploration pédagogique d’un jeu historique — aucune décision de crédit.</p></div>',unsafe_allow_html=True)
+ st.markdown('<div class="hero"><h1>Lire les dossiers, éclairer les données.</h1><p>Exploration pédagogique d’un jeu historique .</p></div>',unsafe_allow_html=True)
  if df is not None:
   a,b,c=st.columns(3);a.metric('Dossiers',len(df));b.metric('Variables',len(df.columns));c.metric('Valeurs manquantes',int(df.isna().sum().sum()))
- st.warning('Ne pas utiliser pour accorder ou refuser un prêt; validation externe, examen d’équité et supervision sont indispensables.')
+ st.warning('Ce travail rest à but pédagogique; Ne pas utiliser pour accorder ou refuser un prêt; validation externe, examen d’équité et supervision sont indispensables.KEYCE KEYCE CAMEROUN. MASTER2 IA & DATA SCIENCE. Auteur : Kenne TCHINDA.');st.info('Données originales : https://www.kaggle.com/datasets/ninzaami/loan-prediction-dataset ')
 elif page=='Exploration':
  st.title('Exploration');
  if df is not None:
@@ -45,4 +45,4 @@ elif page=='Prédiction interactive':
    import joblib,tensorflow as tf
    prob=float(tf.keras.models.load_model(mp, compile=False).predict(joblib.load(pp).transform(make_features(pd.DataFrame([v]))),verbose=0)[0,0]);st.metric('Probabilité expérimentale Y',f'{prob:.1%}');st.progress(prob);st.info('Étiquette indicative : '+('Y' if prob>=seuil else 'N'));st.caption('Pas une décision ou recommandation de crédit.')
  else:st.warning('Modèle absent : exécuter train.py pour créer artifacts/.')
-else:st.title('À propos');st.write('Prototype historique et pédagogique. Données réduites, potentiellement biaisées; aucune inférence causale ni usage opérationnel.')
+else:st.title('À propos');st.write('Données réduites, potentiellement biaisées; à but pédagogique pour les étudiants KEYCE CAMEROUN. MASTER2 IA & DATA SCIENCE. Auteur : Kenne TCHINDA.');st.write('Données originales : https://www.kaggle.com/datasets/ninzaami/loan-prediction-dataset')
